@@ -46,6 +46,14 @@ var objetMap map[string][]Artists
 var d Form
 
 func HomePageHandler(w http.ResponseWriter, r *http.Request) {
+	if r.Method!=http.MethodGet{
+		d.ErrorNum = 405
+		d.ErrorText = "Method Not Allowed"
+		w.WriteHeader(d.ErrorNum)
+		RenderError(w, r, d)
+		return
+	}
+
 	if r.URL.Path != "/" {
 		d.ErrorNum = 404
 		d.ErrorText = "Page  Not found"

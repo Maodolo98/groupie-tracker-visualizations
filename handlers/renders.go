@@ -8,7 +8,10 @@ import (
 func RenderTemplate(w http.ResponseWriter, r *http.Request, page string, data interface{}) {
 	t, error := template.ParseFiles("html/" + page)
 	if error != nil {
-		http.Error(w, "page web", 500)
+		d.ErrorNum = 500
+		d.ErrorText = "Internal server Error"
+		w.WriteHeader(d.ErrorNum)
+		RenderError(w, r, d)
 		return
 	}
 	t.Execute(w, data)
